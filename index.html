@@ -329,7 +329,7 @@ header.top{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-fi
 </aside>
 <div class="shell"><main class="wrap" id="app"></main></div>
 <nav class="bnav" aria-label="التنقل السريع"><a href="#home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>الرئيسية</span></a><a href="#bank"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg><span>الأسئلة</span></a><a href="#quiz" class="fab"><span class="ci"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span>اختبار</span></a><a href="#flash"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/></svg><span>البطاقات</span></a><button type="button" id="bnMore"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span>المزيد</span></button></nav>
-<div class="card" id="iosTip" role="dialog" aria-label="طريقة التثبيت"><b>تثبيت على الآيفون أو الآيباد</b><p style="margin:6px 0">افتح المنصة في Safari، ثم اضغط زر المشاركة <b>⬆︎</b> واختر <b>«إضافة إلى الشاشة الرئيسية»</b>.</p><button class="btn sm" id="iosClose">تمام</button></div>
+<div class="card" id="iosTip" role="dialog" aria-label="طريقة التثبيت"><b>تثبيت على الآيفون أو الآيباد</b><p style="margin:6px 0">افتح المنصة في Safari، ثم اضغط زر المشاركة <b>⬆︎</b> واختر <b>«إضافة إلى الشاشة الرئيسية»</b>.</p><button class="btn sm" id="iosClose">حسناً</button></div>
 <script>window.INSTALL_URL="https://hvac7555-code.github.io/mihakk-mep/";</script>
 <script src="data.js"></script>
 <script>
@@ -436,7 +436,7 @@ function homeOld(){const c=counts();const tot=Q.length,known=Object.values(S.st)
    <div class="card"><h3 style="font-size:18px;margin-bottom:8px">تقدمك حسب التخصص</h3>
     ${ORDER.map(d=>`<div class="disc-row"><b><span class="dot" style="background:${col(d)}"></span> ${DISC[d][0]}</b><div class="bar"><i style="width:${c[d].t?100*c[d].k/c[d].t:0}%;background:${col(d)}"></i></div><em>${ar(c[d].k)} / ${ar(c[d].t)}</em></div>`).join('')}
    </div>
-   <div class="card"><h3 style="font-size:18px;margin-bottom:8px">التالي لك</h3>
+   <div class="card"><h3 style="font-size:18px;margin-bottom:8px">خطوتك التالية</h3>
     <div class="callout" style="margin-bottom:10px"><b>ركّز اليوم على: ${DISC[weak][0]}</b><div class="muted" style="font-size:14px">${S.self&&Object.keys(S.self).length?'حسب تقييمك الذاتي ونسبة ما تعرفه.':'أقل تخصص في نسبة الأسئلة التي تعرفها.'}</div>
     <div class="row" style="margin-top:8px"><a class="btn sm" href="#bank" data-go-disc="${weak}">افتح أسئلته</a><a class="btn sm" href="#flash" data-go-flash="${weak}">بطاقاته</a></div></div>
     ${day>=0?`<div class="callout"><b>${D.plan[day][0]} من خطة الأيام السبعة: ${D.plan[day][1]}</b><div class="muted" style="font-size:14px">${D.plan[day][2]}</div><a class="btn sm" style="margin-top:8px" href="#plan">افتح الخطة</a></div>`:'<div class="callout"><b>أنهيت خطة الأيام السبعة.</b> أعد المقابلة التجريبية قبل موعدك بيوم.</div>'}
@@ -481,7 +481,7 @@ function flash(){if(!FL.cur||(FL.d!=='all'&&FL.cur.d!==FL.d))pickCard();const q=
   <div class="card flash" id="fcard" role="button" tabindex="0" aria-label="اقلب البطاقة" style="border-top:5px solid ${c}">
    <div class="row"><span class="num" style="background:${c}">${esc(q.n)}</span><span class="muted">${esc(q.sec)}</span></div>
    <div class="front">${esc(QT(q))}</div>
-   ${FL.flip?`${ansView(q,c)}${figs(q)}${refCard(q.r,c)}`:'<div class="hint">جاوب في سرّك أو بصوت عالٍ، ثم اضغط على البطاقة لترى الإجابة.</div>'}
+   ${FL.flip?`${ansView(q,c)}${figs(q)}${refCard(q.r,c)}`:'<div class="hint">أجب في سرّك أو بصوت عالٍ، ثم اضغط على البطاقة لترى الإجابة.</div>'}
   </div>
   ${FL.flip?`<div class="row" style="margin-top:12px"><button class="btn" data-rate="1" style="border-color:var(--bad)">لم أعرفها</button><button class="btn" data-rate="0">جزئياً</button><button class="btn" data-rate="2" style="border-color:var(--good)">عرفتها</button></div>`:''}`;}
 function bindFlash(){const re=()=>{document.getElementById('app').innerHTML=flash();bindFlash();};
@@ -619,7 +619,7 @@ ${ctx.chain.map(x=>`س: ${x.q}\nج: ${x.a}`).join('\n')}
 أعد JSON فقط بالعربية: {"score":رقم من 0 إلى 10,"verdict":"جملة واحدة","good":["..."],"missing":["..."],"better":"صياغة أقوى في جملتين","followup":"سؤال متابعة أعمق يسأله محاور حقيقي، أو نص فارغ إذا اكتفى"}`;}
 function fuButton(key,qid,mine,fq){const ctx=FU[key];const depth=ctx?ctx.depth:0;if(!fq||depth>=2||!SAMPLE)return '';
   const q=byId[qid];PEND[key]={qid,fq,chain:(ctx?ctx.chain.concat([{q:ctx.fq,a:mine}]):[{q:q.q,a:mine}])};
-  return `<div class="row" style="margin-top:8px"><button class="btn sm pri" data-fu="${key}">جاوب سؤال المتابعة</button><span class="hint">المحاور يكمل بسؤال على إجابتك</span></div>`;}
+  return `<div class="row" style="margin-top:8px"><button class="btn sm pri" data-fu="${key}">أجب عن سؤال المتابعة</button><span class="hint">المحاور يكمل بسؤال على إجابتك</span></div>`;}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fu]');if(!b)return;const key=b.dataset.fu,p=PEND[key];if(!p)return;
   const ck=key+'f';FU[ck]={qid:p.qid,chain:p.chain,fq:p.fq,depth:(FU[key]?FU[key].depth:0)+1};
   const host=document.createElement('div');host.className='fu-box';
@@ -659,7 +659,7 @@ function newCalc(){const pool=CALCS.filter(c=>CC.d==='all'||(CC.d==='tab'?c.tab:
 function calc(){if(!CC.cur)newCalc();const c=CC.cur,col_=col(c.d==='plumb'?'plumb':c.d);S.calc=S.calc||{n:0,ok:0,st:0,best:0};const k=S.calc;
   return `<div class="sec-h"><h2>تدريب الحسابات</h2><span>أرقام جديدة في كل مرة، والتصحيح بهامش ±٣٪</span></div>
   <div class="row" style="margin-bottom:14px">${[['all','الكل'],['hvac','التكييف'],['fire','مكافحة الحريق'],['plumb','السباكة'],['tab','الاختبار والموازنة TAB']].map(([d,t])=>`<button class="chip" data-cd="${d}" aria-pressed="${CC.d===d}">${d!=='all'?`<span class="dot" style="background:${col(d==='tab'?'office':d)}"></span>`:''}${t}</button>`).join('')}</div>
-  <div class="grid g4" style="margin-bottom:14px"><div class="card tile"><div class="big">${ar(k.n)}</div><div class="lbl">مسألة حللتها</div></div><div class="card tile"><div class="big" style="color:var(--good)">${ar(k.n?Math.round(100*k.ok/k.n):0)}٪</div><div class="lbl">نسبة الصح</div></div><div class="card tile"><div class="big">${ar(k.st)}</div><div class="lbl">صح متتالي الآن</div></div><div class="card tile"><div class="big">${ar(k.best)}</div><div class="lbl">أفضل سلسلة</div></div></div>
+  <div class="grid g4" style="margin-bottom:14px"><div class="card tile"><div class="big">${ar(k.n)}</div><div class="lbl">مسألة حللتَها</div></div><div class="card tile"><div class="big" style="color:var(--good)">${ar(k.n?Math.round(100*k.ok/k.n):0)}٪</div><div class="lbl">نسبة الإجابات الصحيحة</div></div><div class="card tile"><div class="big">${ar(k.st)}</div><div class="lbl">إجابات صحيحة متتالية</div></div><div class="card tile"><div class="big">${ar(k.best)}</div><div class="lbl">أفضل سلسلة</div></div></div>
   <div class="card" style="border-top:5px solid ${col_}"><span class="chip"><span class="dot" style="background:${col_}"></span>${esc(c.t)}</span>
    <div style="font-family:var(--display);font-size:22px;color:var(--ink);margin:12px 0">${esc(c.q)}</div>
    <div class="row"><label for="cin" class="sr">إجابتك</label><input id="cin" type="number" inputmode="decimal" step="any" placeholder="إجابتك" style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:200px;background:var(--card);direction:ltr;text-align:left" ${CC.res?'disabled':''} value="${CC.res?esc(CC.res.v):''}"><b>${esc(c.u)}</b>
@@ -779,7 +779,7 @@ function badges(m){const c=counts();const codeK=Q.filter(q=>q.r&&/أسئلة م�
    ['📜','رجل الكود','٥٠ سؤال كود تعرفها',codeK>=50],['🌐','شامل','٢٥٪ في كل تخصص',all],['☀️','تحدي اليوم','٧ تحديات صحيحة',m.qdOk>=7]];}
 const IC={bank:'<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/>',flash:'<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/>',quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/>',mock:'<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',spot:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',codes:'<path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/>',plan:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'};
 const svgI=(k,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
-function greet(){const h=new Date().getHours();return h<12?'صباح الخير':h<18?'مساء الخير':'مساء النور';}
+function greet(){const h=new Date().getHours();return h<12?'صباح الخير':h<18?'مساء الخير':'طاب مساؤك';}
 function home(){gInit();const m=metr(),L=lvl(m.xp),c=counts(),tot=Q.length,today=S.g.days[dk()]||0,stk=streak();
   const best=S.quiz.length?Math.max(...S.quiz.map(x=>Math.round(100*x.s/x.n))):null;const weak=weakest();const day=D.plan.findIndex((p,i)=>!S.plan['d'+i]);
   const q=qodQ(),qd=S.g.qod[dk()];const B=badges(m),bOn=B.filter(b=>b[3]).length;
@@ -818,7 +818,7 @@ function home(){gInit();const m=metr(),L=lvl(m.xp),c=counts(),tot=Q.length,today
   <div class="sec2"><h2>تقدمك حسب التخصص</h2><a href="#bank">بنك الأسئلة ←</a></div>
   <div class="card"><div class="rings">${ORDER.map(d=>{const p=c[d].t?c[d].k/c[d].t:0;return `<a class="rg" href="#bank" data-go-disc="${d}"><div class="ring">${ringSvg(p,74,8,col(d),'var(--soft)')}<div class="c"><b>${ar(Math.round(p*100))}٪</b></div></div><span>${DISC[d][0]}</span></a>`;}).join('')}</div></div>
 
-  <div class="sec2"><h2>التالي لك</h2></div>
+  <div class="sec2"><h2>خطوتك التالية</h2></div>
   <div class="next2">
    <div class="card"><div class="tag" style="display:inline-block;color:var(--accent);font-weight:700;font-size:13px">🎯 ركّز اليوم</div><h3 style="font-size:19px;margin:6px 0">${DISC[weak][0]}</h3><div class="muted" style="font-size:14px">${S.self&&Object.keys(S.self).length?'حسب تقييمك الذاتي ونسبة ما تعرفه.':'أقل تخصص في نسبة الأسئلة التي تعرفها.'}</div>
     <div class="row" style="margin-top:10px"><a class="btn pri sm" href="#bank" data-go-disc="${weak}">افتح أسئلته</a><a class="btn sm" href="#flash" data-go-flash="${weak}">بطاقاته</a>${m.rev?`<a class="btn sm" href="#bank" data-go-st="r">راجع ${ar(m.rev)} سؤال</a>`:''}</div></div>
