@@ -113,6 +113,10 @@ a.btn.pri{color:var(--paper)}
 .pill.r{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
 .qbody{padding:0 16px 16px 16px;border-top:1px solid var(--line)}
 .ans{padding-top:12px;font-size:17px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cbtn{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;text-align:start;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;cursor:pointer;font:inherit;color:var(--ink)}
+.cbtn:hover{border-color:var(--ink)}.cbtn .dot{width:9px;height:9px;border-radius:50%;grid-row:span 3;align-self:start;margin-top:8px}
+.cbtn b{font-size:16px}.cbtn span:not(.dot){font-size:14px;color:var(--muted)}.cbtn em{font-style:normal;font-size:13px;color:var(--muted)}
 .kp{list-style:none;margin:12px 0 6px;padding:0;display:grid;gap:8px}
 .kp li{position:relative;padding:9px 34px 9px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:17px;line-height:1.6}
 .kp li::before{content:"";position:absolute;right:13px;top:17px;width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.45}
@@ -251,7 +255,7 @@ function blocks(bl,c){let h='',inUl=false;
     else{if(inUl){h+='</ul>';inUl=false;}h+=`<p${b.k==='note'?' class="note"':''}>${t}</p>`;}});
   if(inUl)h+='</ul>';return h;}
 function kp(q,c){if(!q.k)return '';return '<ul class="kp">'+q.k.map(x=>{const m=x.match(/^([^:：]{1,28}):\s*(.+)$/);return '<li>'+(m?`<b style="color:${c}">${esc(m[1])}:</b> ${esc(m[2])}`:esc(x))+'</li>';}).join('')+'</ul>';}
-function ansView(q,c){return kp(q,c)+`<details class="full"><summary>الإجابة بالتفصيل</summary><div class="ans">${blocks(q.b,c)}</div></details>`;}
+function ansView(q,c){return kp(q,c)+(q.nd?'':`<details class="full"><summary>الإجابة بالتفصيل</summary><div class="ans">${blocks(q.b,c)}</div></details>`);}
 const QT=q=>q.s||q.q;
 const BOOK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>';
 function refCard(r,c){const head=r[0]==='—'?r[1]:`${r[0]}  ·  ${r[1]}`;
@@ -457,7 +461,12 @@ function bindOffice(){const upd=()=>{const t=introText();const w=t?t.split(/\s+/
     const s=e.target.closest('[data-st]');if(s&&location.hash==='#office'){const [id,v]=s.dataset.st.split('|');S.st[id]=S.st[id]===v?undefined:v;if(!S.st[id])delete S.st[id];save();document.getElementById('it-'+id).outerHTML=qItem(byId[id]);}
     const v=e.target.closest('[data-ev]');if(v&&location.hash==='#office'){const h=document.getElementById('evh-'+v.dataset.ev);h.innerHTML=h.innerHTML?'':evalBox(byId[v.dataset.ev],'o'+v.dataset.ev);}});}
 /* ---------- الأكواد والأرقام ---------- */
-function codes(){return `<div class="sec-h"><h2>الأكواد والإصدارات</h2></div>
+const CSEC='أسئلة من الأكواد (بنداً ببند)';
+function codeGrid(){const m=new Map();Q.filter(q=>q.sec===CSEC).forEach(q=>{const k=q.sub;if(!m.has(k))m.set(k,{n:0,key:q.r[0],d:q.d});m.get(k).n++;});
+  return `<div class="sec-h"><h2>أسئلة من الأكواد</h2><p>كل سؤال مبني على بند محدد، والإجابة نقاط مع رقم البند. اختر الكود لتراجع أسئلته.</p></div>
+  <div class="cgrid">${[...m.entries()].map(([sub,v])=>`<button class="cbtn" data-code="${esc(v.key)}"><span class="dot" style="background:${col(v.d)}"></span><b>${esc(sub.split(' — ')[0])}</b><span>${esc(sub.split(' — ')[1]||'')}</span><em>${ar(v.n)} سؤال</em></button>`).join('')}</div>`;}
+function bindCodes(){document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>{F.sec=CSEC;F.d='all';F.st='all';F.q=b.dataset.code;F.lim=40;location.hash='#bank';});}
+function codes(){return codeGrid()+`<div class="sec-h" style="margin-top:26px"><h2>الأكواد والإصدارات</h2></div>
   <div class="callout"><b>فخ الإصدار في السعودية.</b> SBC 801 يحيل في الفصل 80 إلى إصدارات محددة من NFPA، وهي غالباً أقدم من آخر إصدار منشور. قبل أن تستشهد ببند في مقابلة أو مراسلة قل: «سأتحقق من الإصدار الذي يعتمده SBC 801 للمشروع». وإذا طلبت المواصفات إصداراً أحدث فالتزم بالأشد وقل ذلك.</div>
   <div class="card tbl" style="margin-top:14px"><table class="t"><tr><th>المعيار</th><th>الإصدار في بطاقات المرجع هنا</th><th>الإصدار المعتمد في SBC 801 (حسب دليل المكتب الفني، يُتحقق منه)</th></tr>
   ${D.ed.map(e=>`<tr><td><b>${e[0]}</b></td><td>${e[1]}</td><td>${e[2]}</td></tr>`).join('')}</table>
@@ -613,7 +622,7 @@ function bindSpot(){const re=()=>{document.getElementById('app').innerHTML=spot(
   document.getElementById('spnext').addEventListener('click',()=>{S.spot=S.spot||{};S.spot[SP.i]=Math.max(S.spot[SP.i]||0,Object.keys(SP.found).length);save();SP.i=(SP.i+1)%SPOT.length;SP.found={};SP.miss=0;SP.shown=false;re();});}
 
 /* ---------- التوجيه ---------- */
-const VIEWS={home:[home,()=>{}],bank:[bank,bindBank],flash:[flash,bindFlash],quiz:[quiz,bindQuiz],calc:[calc,bindCalc],spot:[spot,bindSpot],mock:[mock,bindMock],office:[office,bindOffice],codes:[codes,()=>{}],plan:[plan,bindPlan]};
+const VIEWS={home:[home,()=>{}],bank:[bank,bindBank],flash:[flash,bindFlash],quiz:[quiz,bindQuiz],calc:[calc,bindCalc],spot:[spot,bindSpot],mock:[mock,bindMock],office:[office,bindOffice],codes:[codes,bindCodes],plan:[plan,bindPlan]};
 function route(){const k=(location.hash||'#home').slice(1);const v=VIEWS[k]||VIEWS.home;const key=VIEWS[k]?k:'home';
   document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+key?'page':'false'));
   const app=document.getElementById('app');const fresh=app.cloneNode(false);app.replaceWith(fresh);fresh.innerHTML=v[0]();v[1]();if(window._markSec)window._markSec();}
