@@ -346,8 +346,14 @@ const plain=q=>q.b.map(b=>b.r?b.r.map(r=>r[0]).join(''):'').join('\n');
 const blank=()=>({st:{},box:{},quiz:[],mock:[],self:{},plan:{},intro:{},upd:0});
 let S=blank();
 try{const v=JSON.parse(localStorage.getItem('mihakk')||'null');if(v)S=Object.assign(blank(),v);}catch(e){}
+/* مزامنة مع تطبيق الأندرويد: التقدم محفوظ داخل التطبيق نفسه فلا يضيع مع التحديثات */
+const NB=window.MihakkNative||null;
+function nPush(){try{if(NB)NB.set(JSON.stringify(S));}catch(e){}}
+try{if(NB){const nv=JSON.parse(NB.get()||'null');
+  if(nv&&(!localStorage.getItem('mihakk')||(nv.upd||0)>(S.upd||0))){S=Object.assign(blank(),nv);localStorage.setItem('mihakk',JSON.stringify(S));}
+  else if(S.upd||Object.keys(S.st||{}).length){nPush();}}}catch(e){}
 let dbRef=null,saveT=null;
-function save(){S.upd=Date.now();try{gTick();}catch(e){}try{localStorage.setItem('mihakk',JSON.stringify(S));}catch(e){}
+function save(){S.upd=Date.now();try{gTick();}catch(e){}try{localStorage.setItem('mihakk',JSON.stringify(S));}catch(e){}nPush();
   if(dbRef){clearTimeout(saveT);saveT=setTimeout(()=>{dbRef.set(JSON.parse(JSON.stringify(S))).then(()=>setSync('محفوظ في حسابك')).catch(()=>setSync('تعذّر الحفظ في الحساب، محفوظ على هذا الجهاز'));},1200);}}
 function setSync(t){document.getElementById('sync').textContent=t;}
 (async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db');const user=await claude.use('user');if(!db||!user)return;
